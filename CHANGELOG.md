@@ -1,6 +1,9 @@
 # Changelog
 All important changes in vue-frontend-widgets
 
+## [2.0.8] - 2026-12-07
+- Fixed tables and `format` showing `NaN` for a non-zero value below 1e-6 in magnitude, such as a float residue of amounts that cancel out; it now shows as zero.
+
 ## [2.0.7] - 2026-09-02
 - Fixed `MonthPicker` showing `Juil` for June in French.
 
