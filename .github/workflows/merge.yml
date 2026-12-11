@@ -17,10 +17,11 @@ jobs:
     permissions:
       contents: write
       packages: write
+      id-token: write
       
     strategy:
       matrix:
-        node-version: [20]
+        node-version: [24]
         
     steps:
     - uses: actions/checkout@v4
@@ -64,6 +65,5 @@ jobs:
         GH_TOKEN: ${{ github.token }}
 
     - run: echo "Publish package"
-    - run: yarn publish --access public
-      env:
-        NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS_TOKEN }}    
+    # npm Trusted Publishing (OIDC): needs id-token: write and npm 11.5.1+, no token.
+    - run: npm publish --access public
