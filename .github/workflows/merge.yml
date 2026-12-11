@@ -6,10 +6,11 @@ on:
     branches: [ "main" ]
     types:
       - closed
+  workflow_dispatch:
 
 jobs:
   if_merged:
-    if: github.event.pull_request.merged == true
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
 
     runs-on: ubuntu-latest
     
