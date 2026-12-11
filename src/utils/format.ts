@@ -1,4 +1,5 @@
 import numeral from 'numeral';
+import safeNumeral from './safe_numeral';
 
 const localeOptions = {
   ...numeral.localeData(),
@@ -17,8 +18,8 @@ if ('fr' in numeral.locales) {
 numeral.locale('fr');
 
 export default {
-  float: (value: number) => numeral(value).format('0,0.00'),
-  integer: (value: number) => numeral(value).format('0,0'),
+  float: (value: number) => safeNumeral(value).format('0,0.00'),
+  integer: (value: number) => safeNumeral(value).format('0,0'),
   money: (value: number, symbol: string, decimal: number, prefix: boolean) => {
     let format = '0,0';
 
@@ -26,10 +27,10 @@ export default {
       format += `.${'0'.repeat(decimal)}`;
     }
 
-    const formattedValue = numeral(value).format(format);
+    const formattedValue = safeNumeral(value).format(format);
 
     return prefix ? `${symbol} ${formattedValue}` : `${formattedValue} ${symbol}`;
   },
-  proportion: (value: number) => numeral(value).format('0,0.00%'),
-  percent: (value: number) => numeral(value / 100).format('0,0.00%'),
+  proportion: (value: number) => safeNumeral(value).format('0,0.00%'),
+  percent: (value: number) => safeNumeral(value / 100).format('0,0.00%'),
 };
