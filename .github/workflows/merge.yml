@@ -1,17 +1,14 @@
 name: Build & publish
 run-name: Build & publish
 
+# npm Trusted Publishing rejects OIDC tokens from pull_request_target runs, so a merge publishes on push.
 on:
-  pull_request_target:
+  push:
     branches: [ "main" ]
-    types:
-      - closed
   workflow_dispatch:
 
 jobs:
-  if_merged:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
-
+  publish:
     runs-on: ubuntu-latest
     
     permissions:
